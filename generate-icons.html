@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator — ON Math Contest Prep</title>
+<style>
+body{font-family:sans-serif;background:#1a1a2e;color:#e0e0e0;padding:24px;text-align:center}
+h1{color:#FFD700;margin-bottom:8px}
+p{color:#a0aec0;margin-bottom:20px}
+canvas{border:1px solid #333;margin:8px}
+.label{font-size:12px;color:#a0aec0;margin-top:2px}
+button{background:#e94560;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:16px;cursor:pointer;margin:8px}
+button:hover{opacity:.85}
+a{color:#FFD700}
+#output{margin-top:20px}
+</style>
+</head>
+<body>
+<h1>🏆 ON Math Contest Prep — Icon Generator</h1>
+<p>Click to generate all PNG sizes for Google Play Store</p>
+<button onclick="generateAll()">🎨 Generate All Icons</button>
+<button onclick="downloadAll()">⬇ Download All PNGs</button>
+<div id="output"></div>
+
+<script>
+var SIZES = [72, 96, 128, 144, 152, 192, 384, 512];
+
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function drawIcon(canvas, size) {
+  var ctx = canvas.getContext('2d');
+  canvas.width = size;
+  canvas.height = size;
+  var s = size / 512;
+
+  // Background
+  var bg = ctx.createLinearGradient(0, 0, size, size);
+  bg.addColorStop(0, '#0f3460');
+  bg.addColorStop(1, '#1a1a2e');
+  rr(ctx, 0, 0, size, size, 80*s);
+  ctx.fillStyle = bg;
+  ctx.fill();
+
+  // Faint math symbols
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  var syms = [
+    {t:'∑',x:70,y:85,sz:28,rot:-15,a:0.08},
+    {t:'∫',x:435,y:80,sz:24,rot:10,a:0.08},
+    {t:'√',x:60,y:445,sz:22,rot:0,a:0.06},
+    {t:'Δ',x:440,y:450,sz:26,rot:0,a:0.06}
+  ];
+  syms.forEach(function(sym) {
+    ctx.save();
+    ctx.globalAlpha = sym.a;
+    ctx.translate(sym.x*s, sym.y*s);
+    ctx.rotate((sym.rot||0) * Math.PI/180);
+    ctx.font = Math.round(sym.sz*s) + 'px serif';
+    ctx.fillStyle = '#fff';
+    ctx.fillText(sym.t, 0, 0);
+    ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+
+  // "ON" gold badge top-left
+  var onW = 56*s, onH = 32*s, onX = 60*s, onY = 42*s;
+  rr(ctx, onX, onY, onW, onH, 8*s);
+  ctx.fillStyle = '#FFD700';
+  ctx.fill();
+  ctx.font = '900 ' + Math.round(18*s) + 'px sans-serif';
+  ctx.fillStyle = '#1a1a2e';
+  ctx.textAlign = 'center';
+  ctx.fillText('ON', onX + onW/2, onY + onH/2 + 1*s);
+
+  // "Math Contest" next to badge
+  ctx.textAlign = 'left';
+  ctx.font = '700 ' + Math.round(20*s) + 'px sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.fillText('Math Contest', 130*s, 62*s);
+
+  // Big π
+  ctx.textAlign = 'center';
+  ctx.font = 'bold ' + Math.round(180*s) + 'px serif';
+  ctx.fillStyle = '#FFD700';
+  ctx.globalAlpha = 0.9;
+  ctx.fillText('π', 256*s, 210*s);
+  ctx.globalAlpha = 1;
+
+  // "ONTARIO" red banner
+  var hlg = ctx.createLinearGradient(90*s, 0, 422*s, 0);
+  hlg.addColorStop(0, '#e94560');
+  hlg.addColorStop(1, '#ff6b6b');
+  rr(ctx, 90*s, 280*s, 332*s, 48*s, 24*s);
+  ctx.fillStyle = hlg;
+  ctx.fill();
+  ctx.font = '900 ' + Math.round(30*s) + 'px sans-serif';
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.fillText('ONTARIO', 256*s, 308*s);
+
+  // "Math Contest Prep"
+  ctx.font = '700 ' + Math.round(22*s) + 'px sans-serif';
+  ctx.fillStyle = '#FFD700';
+  ctx.fillText('Math Contest Prep', 256*s, 360*s);
+
+  // Grade pills
+  var pills = [
+    {t:'Gr 9', c:'#4CAF50', tc:'#000', x:140},
+    {t:'Gr 10', c:'#2196F3', tc:'#fff', x:256},
+    {t:'Gr 11', c:'#FF9800', tc:'#000', x:372}
+  ];
+  var pw = 80*s, ph = 28*s, pY = 390*s, pr = 14*s;
+  var pf = Math.max(7, Math.round(13*s));
+  pills.forEach(function(p) {
+    rr(ctx, p.x*s - pw/2, pY, pw, ph, pr);
+    ctx.fillStyle = p.c;
+    ctx.fill();
+    ctx.font = 'bold ' + pf + 'px sans-serif';
+    ctx.fillStyle = p.tc;
+    ctx.textAlign = 'center';
+    ctx.fillText(p.t, p.x*s, pY + ph/2 + 1*s);
+  });
+
+  // Bottom tagline
+  ctx.font = Math.round(13*s) + 'px sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillText('Univ Prep · Mock Tests · Solutions', 256*s, 462*s);
+}
+
+function generateAll() {
+  var out = document.getElementById('output');
+  out.innerHTML = '';
+  SIZES.forEach(function(size) {
+    var div = document.createElement('div');
+    div.style.display = 'inline-block';
+    div.style.margin = '12px';
+    div.style.verticalAlign = 'top';
+    var canvas = document.createElement('canvas');
+    drawIcon(canvas, size);
+    div.appendChild(canvas);
+    var label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = 'icon-' + size + '.png (' + size + '×' + size + ')';
+    div.appendChild(label);
+    var link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'icon-' + size + '.png';
+    link.textContent = '⬇ Download';
+    link.style.display = 'block';
+    link.style.marginTop = '4px';
+    link.style.fontSize = '12px';
+    div.appendChild(link);
+    out.appendChild(div);
+  });
+}
+
+function downloadAll() {
+  generateAll();
+  setTimeout(function() {
+    SIZES.forEach(function(size, i) {
+      setTimeout(function() {
+        var canvas = document.querySelector('canvas[width="' + size + '"]');
+        if (!canvas) return;
+        var a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'icon-' + size + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, i * 300);
+    });
+  }, 500);
+}
+</script>
+</body>
+</html>
